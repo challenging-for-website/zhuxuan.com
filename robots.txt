@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zhuxuan.com/sitemap.xml
+Sitemap: https://zhuxuandesign.com/sitemap.xml
