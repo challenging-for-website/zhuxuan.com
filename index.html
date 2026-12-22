@@ -123,6 +123,7 @@ section{padding-block:clamp(60px,8vw,104px)}
 .card:hover img{transform:scale(1.045)}
 .card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .card-name{font-size:18px;letter-spacing:.14em;font-weight:400}
+.en:empty,.card-sub:empty{display:none}
 .card-sub{font-size:13px;color:var(--gray);letter-spacing:.08em;text-align:right}
 .hint{margin-top:26px;font-size:13px;color:var(--gray);letter-spacing:.08em}
 
@@ -283,7 +284,7 @@ dt{color:var(--gray)}dd{margin:0}
 
 <main>
 <section class="hero" style="padding:0" aria-label="首頁主視覺">
-  <img id="heroImg" alt="德運京鼎實品屋客廳，米白牆面與胡桃木，間接照明">
+  <img id="heroImg" alt="德運京鼎客廳，米白牆面與胡桃木，間接照明">
   <div class="wrap hero-copy">
     <p class="en">Zhu Xuan Interior Design</p>
     <h1>讓空間，<br>回應生活。</h1>
@@ -558,7 +559,7 @@ const CATS = [
   "t": "住宅室內設計",
   "d": "新成屋、預售屋、中古屋翻新，從格局到軟裝一併規劃。",
   "ph": "",
-  "note": "目前以建案實品屋照片作為住宅案例。",
+  "note": "目前以建案住宅照片作為案例。",
   "cover": "deyun_01"
  },
  {
@@ -610,6 +611,7 @@ $("#heroImg").src = IMG.hero;
 
 const grid = $("#grid"), catsEl = $("#cats");
 let cat = "home";
+const typeLabel = (p)=> p.t==='接待中心' ? p.t : '';  /* 實品屋／樣品屋不顯示類型 */
 const showClient = (p)=> p.c && p.t==="接待中心";  /* 實品屋／樣品屋不顯示委託單位 */
 function renderCats(){
   catsEl.innerHTML = CATS.map((c)=>{
@@ -629,7 +631,7 @@ function renderGrid(){
   grid.innerHTML = list.map((p)=>{
     const i = P.indexOf(p);
     return '<button class="card" data-i="'+i+'"><div class="ph-img"><img alt="'+esc(p.n)+' '+esc(p.t)+'" src="'+IMG[p.cover]+'"></div>'+
-      '<div class="card-meta"><span class="card-name">'+esc(p.n)+'</span><span class="card-sub">'+esc(p.t)+(showClient(p)?' · '+esc(p.c):'')+'</span></div></button>';
+      '<div class="card-meta"><span class="card-name">'+esc(p.n)+'</span><span class="card-sub">'+esc(typeLabel(p))+(showClient(p)?' · '+esc(p.c):'')+'</span></div></button>';
   }).join("");
 }
 catsEl.addEventListener("click",(e)=>{
@@ -650,7 +652,7 @@ function showImg(){
 function openViewer(i){
   cur = i; idx = 0; const p = P[i];
   lastFocus = document.activeElement;
-  $("#v-en").textContent = p.t;
+  $("#v-en").textContent = typeLabel(p);
   $("#v-title").textContent = p.n;
   const dl = $("#v-dl");
   dl.innerHTML = (p.t==="接待中心" && p.c) ? '<dt>委託單位</dt><dd>'+esc(p.c)+'</dd>' : '';
