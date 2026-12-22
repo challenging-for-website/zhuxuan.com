@@ -210,6 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .side{padding:clamp(22px,3vw,36px);min-width:0}
 .side h2{font-size:26px;font-weight:300;letter-spacing:.16em;margin-top:4px}
+dl[hidden]{display:none}
 dl{margin:22px 0 0;display:grid;grid-template-columns:5.2em 1fr;gap:10px 8px;font-size:14px;letter-spacing:.08em}
 dt{color:var(--gray)}dd{margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
@@ -407,6 +408,18 @@ dt{color:var(--gray)}dd{margin:0}
 
 <script>
 const IMG = {
+"dingji2_01": "images/dingji2_01.jpg",
+"dingji2_02": "images/dingji2_02.jpg",
+"dingji2_03": "images/dingji2_03.jpg",
+"dingji2_04": "images/dingji2_04.jpg",
+"dingji2_05": "images/dingji2_05.jpg",
+"dingji2_06": "images/dingji2_06.jpg",
+"dingji2_07": "images/dingji2_07.jpg",
+"dingji2_08": "images/dingji2_08.jpg",
+"dingji2_09": "images/dingji2_09.jpg",
+"dingji2_10": "images/dingji2_10.jpg",
+"dingji2_11": "images/dingji2_11.jpg",
+"dingji2_12": "images/dingji2_12.jpg",
 "anhe_01": "images/anhe_01.jpg",
 "anhe_02": "images/anhe_02.jpg",
 "anhe_03": "images/anhe_03.jpg",
@@ -574,6 +587,7 @@ const P = [
   {"cat": "home", "n": "星光道", "t": "實品屋", "c": "麗源建設", "cover": "xgd_01", "g": ["xgd_01", "xgd_02", "xgd_03", "xgd_04", "xgd_05", "xgd_06", "xgd_07", "xgd_08", "xgd_09", "xgd_10"], "tags": ["淺木與藍色地毯", "多種戶型配色", "明亮採光"], "d": "以淺木色、白色與藍色地毯構成清爽明亮的基調，各戶型搭配不同配色與家具，呈現多樣的生活提案。開放式廚房與中島增進互動，石紋隔屏兼具分區與裝飾效果。"},
   {"cat": "home", "n": "林立寬和", "t": "實品屋", "c": null, "cover": "lin_01", "g": ["lin_01", "lin_02", "lin_03", "lin_04", "lin_05", "lin_06", "lin_07", "lin_08"], "tags": ["胡桃木與金屬", "橘色點綴", "衣帽間"], "d": "以淺木色與灰色沙發為主，搭配橘紅與藍綠抱枕點綴，色彩溫暖而有層次。玻璃隔間讓光線穿透客廳與書房，臥榻書桌與條紋窗簾兼顧機能與氛圍，適合小家庭居住。"},
   {"cat": "home", "n": "鼎吉中山", "t": "實品屋", "c": null, "cover": "dingji_01", "g": ["dingji_01", "dingji_02", "dingji_03", "dingji_04", "dingji_05", "dingji_06", "dingji_07"], "tags": ["淺木與光帶", "窄長空間", "柔和間接光"], "d": "以淺木色與柔和光帶為基調，天花間接燈光延伸出細長視線，讓空間顯得寬敞。圓几與灰白沙發營造輕鬆氛圍，主臥採暖灰壁面與落地窗簾，整體寧靜舒適。"},
+  {"cat": "home", "n": "鼎吉中山（二）", "t": "實品屋", "c": null, "cover": "dingji2_01", "g": ["dingji2_01", "dingji2_02", "dingji2_03", "dingji2_04", "dingji2_05", "dingji2_06", "dingji2_07", "dingji2_08", "dingji2_09", "dingji2_10", "dingji2_11", "dingji2_12"], "tags": ["淺橡木與米灰", "玻璃隔屏", "橘色點綴"], "d": "以淺橡木地板與米灰木質牆面為基調，天花間接光帶勾勒出簡潔輪廓。客餐廳以玻璃隔屏與長餐桌相連，橘色單椅與金色茶几點出亮點；臥室結合臥榻書桌與穿透玻璃衣櫃，機能完整。"},
   {"cat": "show", "n": "中山TED", "t": "實品屋", "c": "鼎吉開發", "cover": "zted_01", "g": ["zted_01", "zted_02", "zted_03", "zted_04", "zted_05", "zted_06", "zted_07"], "tags": ["環形燈", "橘色畫作", "一字型收納"], "d": "環形吊燈與天花暖色燈帶為空間增添層次，橘色抽象畫成為視覺亮點。一字型收納牆整合門片與電視牆，維持立面完整；木地板與石紋地坪區分區域，小坪數也整潔有序。"},
   {"cat": "show", "n": "品天廈", "t": "實品屋", "c": "常殷建設", "cover": "p031_084", "g": ["p031_084", "p031_086", "p031_085", "p032_088"], "tags": ["灰褐色調", "大理石", "開放式書房"], "d": "灰褐色調搭配深色木作與大理石紋，書櫃嵌入燈光，營造內斂沉穩的氛圍。開放式書房與長桌兼具閱讀與用餐，主臥以絨面壁板與柔光窗簾，呈現精品旅館般的舒適感。"},
   {"cat": "show", "n": "台北新家", "t": "實品屋", "c": "麗寶建設", "cover": "p033_092", "g": ["p033_092", "p033_093", "p034_094", "p034_096", "p035_097"], "tags": ["胡桃木與石紋", "臥榻書桌", "小坪數收納"], "d": "胡桃木牆面與石紋電視牆相互搭配，磚紅與灰色沙發增添溫度。臥榻書桌與層架整合收納，兒童房以架高床鋪結合抽屜，在有限坪數內創造多功能的使用空間。"},
@@ -638,9 +652,9 @@ function openViewer(i){
   lastFocus = document.activeElement;
   $("#v-en").textContent = p.t;
   $("#v-title").textContent = p.n;
-  $("#v-dl").innerHTML =
-    '<dt>類型</dt><dd>'+esc(p.t)+'</dd>'+
-    (p.t==="接待中心" ? '<dt>委託單位</dt><dd>'+esc(p.c||'')+'</dd>' : '');
+  const dl = $("#v-dl");
+  dl.innerHTML = (p.t==="接待中心" && p.c) ? '<dt>委託單位</dt><dd>'+esc(p.c)+'</dd>' : '';
+  dl.hidden = !dl.innerHTML;
   $("#v-desc").textContent = p.d;
   $("#v-tags").innerHTML = p.tags.map(t=>'<span>'+esc(t)+'</span>').join("");
   $("#vthumbs").innerHTML = p.g.map((k,j)=>'<button data-j="'+j+'" aria-label="第 '+(j+1)+' 張"><img alt="" src="'+IMG[k]+'"></button>').join("");
